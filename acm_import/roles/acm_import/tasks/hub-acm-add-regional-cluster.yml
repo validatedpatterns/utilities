@@ -7,7 +7,7 @@
 - name: "Create regional ManagedCluster"
   kubernetes.core.k8s:
     state: present
-    template: managedcluster.yml.j2
+    definition: "{{ lookup('ansible.builtin.template', 'managedcluster.yml.j2') | from_yaml }}"
 
 - name: Ensure regional cluster namespace has been created
   kubernetes.core.k8s_info:
@@ -63,4 +63,4 @@
 - name: "Create regional KlusterAddonConfig"
   kubernetes.core.k8s:
     state: present
-    template: klusterletaddonconfig.yml.j2
+    definition: "{{ lookup('ansible.builtin.template', 'klusterletaddonconfig.yml.j2') | from_yaml }}"

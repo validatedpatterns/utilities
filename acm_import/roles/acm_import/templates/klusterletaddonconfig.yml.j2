@@ -2,16 +2,16 @@
 apiVersion: agent.open-cluster-management.io/v1
 kind: KlusterletAddonConfig
 metadata:
-  name: {{ region_cluster_name }}
-  namespace: {{ region_cluster_name }}
+  name: "{{ region_cluster_name }}"
+  namespace: "{{ region_cluster_name }}"
 spec:
-  clusterName: {{ region_cluster_name }}
-  clusterNamespace: {{ region_cluster_name }}
+  clusterName: "{{ region_cluster_name }}"
+  clusterNamespace: "{{ region_cluster_name }}"
   clusterLabels:
     cloud: auto-detect
-    name: {{ region_cluster_name }}
+    name: "{{ region_cluster_name }}"
     vendor: auto-detect
-    clusterGroup: {{ clustergroup_label }}
+    clusterGroup: "{{ clustergroup_label }}"
   iamPolicyController:
     enabled: {{ ocm_iam_policy_controller }}
   searchCollector:
